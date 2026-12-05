@@ -47,20 +47,20 @@ Uninstalling the CLI does not remove skills that were already copied into an age
 npm uninstall --global loopcraft
 
 # Remove the global Pi installation
-rm -rf ~/.agents/skills/loopcraft ~/.agents/skills/loopcraft-adr ~/.agents/skills/loopcraft-ship ~/.agents/skills/.loopcraft-manifest.json
+rm -rf ~/.agents/skills/loopcraft ~/.agents/skills/loopcraft-adr ~/.agents/skills/loopcraft-ship ~/.agents/skills/loopcraft-writing ~/.agents/skills/.loopcraft-manifest.json
 ```
 
 Use the corresponding directory for another agent:
 
 ```bash
 # Claude Code
-rm -rf ~/.claude/skills/loopcraft ~/.claude/skills/loopcraft-adr ~/.claude/skills/loopcraft-ship ~/.claude/skills/.loopcraft-manifest.json
+rm -rf ~/.claude/skills/loopcraft ~/.claude/skills/loopcraft-adr ~/.claude/skills/loopcraft-ship ~/.claude/skills/loopcraft-writing ~/.claude/skills/.loopcraft-manifest.json
 
 # Codex
-rm -rf ~/.codex/skills/loopcraft ~/.codex/skills/loopcraft-adr ~/.codex/skills/loopcraft-ship ~/.codex/skills/.loopcraft-manifest.json
+rm -rf ~/.codex/skills/loopcraft ~/.codex/skills/loopcraft-adr ~/.codex/skills/loopcraft-ship ~/.codex/skills/loopcraft-writing ~/.codex/skills/.loopcraft-manifest.json
 ```
 
-For a project-local installation, run the same removal against `.agents/skills/` or `.claude/skills/` inside that project. These commands remove only the three Loopcraft skill directories and their manifest.
+For a project-local installation, run the same removal against `.agents/skills/` or `.claude/skills/` inside that project. These commands remove only the four Loopcraft skill directories and their manifest.
 
 ### Install from the project directory
 
@@ -140,6 +140,10 @@ specs/<id>-slug/
 
 Project-specific conventions belong in the repository's `AGENTS.md`, `CLAUDE.md`, or equivalent. Loopcraft supplies the workflow; the repository supplies its commands, architecture, and constraints.
 
+## Optional writing standards
+
+Loopcraft does not impose one writing standard on every repository. Use `/skill:loopcraft-writing` when a Loopcraft artifact or technical message must follow project-specific writing rules. The companion skill loads the repository's writing standard, such as `acp-ste100`, when the project provides one. It preserves meaning, modality, evidence, identifiers, and required artifact structure. It does not impose STE100 on creative or marketing text.
+
 ## Design decisions
 
 ### Tasks and criteria carry IDs (T1, A1) and live in tables
@@ -161,7 +165,9 @@ skills/
 ├── loopcraft-adr/
 │   ├── SKILL.md
 │   └── adr-template.md
-└── loopcraft-ship/
+├── loopcraft-ship/
+│   └── SKILL.md
+└── loopcraft-writing/
     └── SKILL.md
 ```
 
@@ -184,7 +190,7 @@ Run the test suite:
 npm test
 ```
 
-The tests cover installation for all three agents, global and project destinations, conflict handling, dry runs, CLI behavior, skill metadata, references, and complete skill installation.
+The tests cover installation for all three agents, global and project destinations, conflict handling, dry runs, CLI behavior, skill metadata, references, and complete skill installation, including the optional writing companion.
 
 ## License
 

@@ -83,9 +83,9 @@ test("cli: version and usage exit codes", () => {
   assert.equal(main(["bogus"], quiet), 2);
 });
 
-const SKILLS = ["loopcraft", "loopcraft-adr", "loopcraft-ship"];
+const SKILLS = ["loopcraft", "loopcraft-adr", "loopcraft-ship", "loopcraft-writing"];
 
-test("global workflow ships as three valid skills", () => {
+test("global workflow ships as four valid skills", () => {
   assert.deepEqual(readdirSync(SKILLS_DIR).sort(), [...SKILLS].sort());
   for (const installed of SKILLS) {
     const skill = readFileSync(join(SKILLS_DIR, installed, "SKILL.md"), "utf8");
