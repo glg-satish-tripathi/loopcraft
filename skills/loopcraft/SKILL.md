@@ -1,40 +1,31 @@
 ---
 name: loopcraft
-description: "Run or continue a spec-driven delivery workflow in a repository (research, plan approval, task approval, implementation, verification, and handoff). Use when the user asks to start, plan, implement, verify, resume, or hand off work."
+description: "Investigate substantive questions and deliver repository changes with an adaptive workflow. Use for investigations, project planning, implementation, verification, resume, and handoff; answer simple questions directly."
 license: MIT
 ---
 
 # Loopcraft
 
-Use this as the default workflow for repository changes. Inspect `specs/` first, choose the current phase, and read only the matching reference:
+Use for substantive investigations and delivery work, including when explicitly requested. Answer simple questions directly without artifacts or workflow ceremony. Respect an explicit scope such as research only, plan only, or one task; editing this skill does not itself invoke the workflow.
 
-- [Research](references/research.md): gather facts before deciding.
-- [Plan](references/plan.md): write a draft and stop for approval.
-- [Tasks](references/tasks.md): turn an approved plan into reviewable tasks and stop for approval.
-- [Implement](references/implement.md): do one approved task and verify it.
-- [Verify](references/verify.md): record evidence for a task or the final check.
-- [Resume](references/resume.md): continue from a handoff after checking git state.
-- [Handoff](references/handoff.md): capture compact continuation state.
+Inspect the request and relevant context, then choose a path using clarity, scope, impact, uncertainty, and reversibility. Say which path and why. The user can choose or change the path. Escalate when new evidence changes the risk, scope, or decisions; explain why. A small change is not necessarily low impact.
 
-## Gates
+- **Quick:** clear, bounded, low-impact, reversible work. Inspect, implement, verify, and report; no formal artifact or approval by default. For a substantial investigation, gather evidence and report findings without implementing. Create an artifact when useful or requested.
+- **Standard:** a clear outcome with multiple steps or a meaningful approach choice. Research as needed, then write one combined plan and tasks in `specs/<id>-slug/work.md`. Present it and wait for explicit approval before implementation. After approval, implement the approved tasks through completion, verifying each, unless the user limited the scope.
+- **Deep:** material uncertainty, consequential impact, architectural decisions, or broad scope. Investigate, resolve important decisions with the user when needed, and propose a milestone. Use the same combined work document and approval as Standard; separate research or decision documents and earlier discussion are optional when useful. Do not force a research stop. Plan the next useful milestone, not the whole project in detail.
 
-1. Do not plan from a guess: clarify missing goal, scope, done condition, or constraints.
-2. Stop after a draft plan until the user explicitly approves it.
-3. Stop after draft tasks until the user explicitly approves them.
-4. Implement only approved tasks, one at a time, and run each task's verification before marking it done.
-5. Use `loopcraft-adr` only when the user asks to record a decision.
-6. Use `loopcraft-ship` only when the user asks to commit, push, or open a PR.
+An investigation question calls for evidence and a clear answer, not a plan or implementation unless requested. For research only or plan only, stop at the requested boundary. If the request requires clarification that changes the goal or approach, ask; make routine decisions independently.
 
-## State layout
+## References
 
-Store work artifacts under `specs/<id>-slug/`: `research.md`, `plan.md`, `tasks.md`, and optional `handoff.md`. Read repository tests and conventions before writing a plan. Keep approvals and verification evidence in those files, not only in chat.
+Read only what applies: [research](references/research.md), [plan](references/plan.md), [tasks](references/tasks.md), [implement](references/implement.md), [verify](references/verify.md), [resume](references/resume.md), and [handoff](references/handoff.md). Use [work template](assets/work-template.md) for a new combined plan.
 
-## Principles
+## Boundaries and state
 
-- State assumptions; ask when ambiguity changes the plan.
-- Make the smallest change that meets observable criteria.
-- Prefer the option that adds the least complexity: complexity is anything in the structure that makes the system harder to understand or modify.
-- Do not claim verification you did not run.
-- Keep changes traceable to an approved task.
+- Standard and Deep require explicit approval of the combined plan and tasks before implementation. Record approval and date in `work.md` only after the user approves. Approval covers its scope, not separate permissions for remote, destructive, Git, or infrastructure actions. Honor stricter repository instructions.
+- On material change to approved goals, scope, or approach, explain it, update the work document, mark it Draft, and obtain approval again. Record routine adjustments without resetting approval. Never claim verification not run.
+- Existing `plan.md` and `tasks.md` remain valid. Preserve their existing approval states; do not infer one approval from another or migrate them silently. Follow the legacy rules in the references when resuming them.
+- Store artifacts in the repository owning the work under `specs/<id>-slug/`. Quick work needs no file unless useful or requested. Keep secrets out of artifacts.
+- Use `loopcraft-adr` and `loopcraft-ship` only when explicitly requested or applicable under the user's instructions; honor repository Git rules.
 
-**Next:** read the reference for the current phase.
+**Next:** select the path and applicable reference.

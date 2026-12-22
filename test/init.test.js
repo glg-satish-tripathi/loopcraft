@@ -117,3 +117,16 @@ test("every global skill installs for every agent", () => {
     }
   }
 });
+
+// The combined work template must reach each supported agent installation.
+test("adaptive work template installs for each agent", () => {
+  for (const agent of Object.keys(AGENT_DIRS)) {
+    const target = tmp();
+    init({ agent, target });
+    const path = join(target, AGENT_DIRS[agent], "loopcraft/assets/work-template.md");
+    const template = readFileSync(path, "utf8");
+    for (const section of ["Goal and acceptance criteria", "Tasks and verification", "Approval and changes"]) {
+      assert.ok(template.includes(section), `${agent}: missing ${section}`);
+    }
+  }
+});

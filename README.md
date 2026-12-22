@@ -4,13 +4,7 @@
 
 Loopcraft is a spec-driven delivery workflow packaged as portable Agent Skills for Claude Code, Codex, and Pi.
 
-It turns a repository change into a reviewable loop:
-
-```text
-research → plan approval → task approval → implement → verify → handoff/ship
-```
-
-The workflow is global-first. Install it once for your agent, then keep the work artifacts in each repository under `specs/`.
+Loopcraft adapts the delivery process to the request: Quick for bounded low-impact work, Standard for a combined plan and task review, and Deep for consequential or uncertain work. Investigations can end with an evidence-based answer. The workflow is global-first; install it once and keep useful work artifacts in the owning repository under `specs/`.
 
 ## Install
 
@@ -118,27 +112,11 @@ Create a handoff for this work.
 Write a handoff a human can read.
 ```
 
-The workflow stops at explicit gates:
-
-1. Research is written and reviewed.
-2. The plan is written and approved.
-3. Tasks are written and approved.
-4. Each task is implemented and verified before the next one.
-5. Shipping actions happen only when explicitly requested.
+Loopcraft selects a path based on clarity, scope, impact, uncertainty, and reversibility; you can override it. Quick work proceeds to proportionate verification. Standard and Deep use one combined plan and task approval, then continue through the approved work. Deep may need earlier discussion of consequential decisions. A research-only or plan-only request stops at that boundary. Separate authorization and repository guardrails still apply.
 
 ## Project artifacts
 
-Work state lives in the repository, not in the global skill installation:
-
-```text
-specs/<id>-slug/
-├── research.md   # evidence and sources
-├── plan.md       # goal, criteria, approach, risks, status
-├── tasks.md      # ordered tasks and verification records
-└── handoff.md    # optional continuation state
-```
-
-Project-specific conventions belong in the repository's `AGENTS.md`, `CLAUDE.md`, or equivalent. Loopcraft supplies the workflow; the repository supplies its commands, architecture, and constraints.
+New Standard and Deep work uses `specs/<id>-slug/work.md` for findings, acceptance criteria, the plan, tasks, approval, and verification. Add research or handoff files when useful. Quick work does not require an artifact. Existing separate `research.md`, `plan.md`, and `tasks.md` remain supported, including their separate approval states. Simple questions do not need workflow artifacts.
 
 ## Optional writing standards
 
@@ -146,13 +124,9 @@ Loopcraft does not impose one writing standard on every repository. Use `/skill:
 
 ## Design decisions
 
-### Tasks and criteria carry IDs (T1, A1) and live in tables
+### Stable task and criterion IDs
 
-Every task and acceptance criterion gets a stable ID, and each is a table row with fixed fields (Serves, Files, Verify, Verified), not a bullet in prose.
-
-This is not faster to write — it is faster to refer to. A bullet has no name, so pointing at it means quoting text that breaks when edited. An ID survives rewording, reordering, and insertion, which the artifacts need because they are amended constantly and re-read by fresh agent sessions in implement, verify, resume, and ship. IDs make coverage mechanical (every A-id must appear in at least one task), keep references true when tasks are inserted (new task becomes T9 between T8 and T10, nothing renumbers), and turn verification into a per-row record instead of a sentence. Fixed fields also make gaps visible: an empty Verify cell cannot hide the way a missing bullet sub-item can.
-
-The trade-off is ceremony on small changes; the format pays off exactly when state must survive across sessions, agents, and amendments — which is what this workflow is for. Larger decisions are recorded as ADRs under `docs/adr/`.
+For Standard and Deep work, acceptance criteria and tasks have stable IDs so verification and dependencies can refer to them across sessions. Tasks are coherent outcomes and can touch multiple related files. Quick work does not require a task table.
 
 ## Skill layout
 
