@@ -10,7 +10,7 @@ Publish verified work. Commits, pushes and PRs are outward-facing, so each one n
 
 ## Steps
 
-1. **Check preconditions.** For Standard or Deep work, read `work.md` and confirm each task and final acceptance criteria have verification evidence; for Quick work, review the actual checks and diff. Record what was verified and what was not. Record whether reviewer passes were run or `not requested`. If verification is incomplete, stop and recommend `loopcraft` verification. For user-facing or multi-task work, suggest a reviewer pass — an offer, never an auto-run.
+1. **Check preconditions.** For Standard or Deep work, read `work.md` and confirm success checks and any work items have verification evidence; for Quick work, review the actual checks and diff. Record what was verified and what was not. Record whether reviewer passes were run or `not requested`. If verification is incomplete, stop and recommend `loopcraft` verification. For user-facing or multi-task work, suggest a reviewer pass — an offer, never an auto-run.
 2. **Show the state:** `git branch --show-current`, `git status --short`, `git diff --stat`. If on the default branch, propose a branch name and ask before creating it.
 3. **Propose the commit(s):** one per task or a single one, as the user prefers, with messages that match the style in `git log`. Follow the user's own instructions about attribution lines. Show them and ask before committing.
 4. **Commit.** After the user confirms the messages, commit — then stop: commit-only is a complete, shipped outcome.

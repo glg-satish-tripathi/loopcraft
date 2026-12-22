@@ -8,21 +8,23 @@ license: MIT
 
 Use for substantive investigations and delivery work, including when explicitly requested. Answer simple questions directly without artifacts or workflow ceremony. Respect an explicit scope such as research only, plan only, or one task; editing this skill does not itself invoke the workflow.
 
-Inspect the request and relevant context, then choose a path using clarity, scope, impact, uncertainty, and reversibility. Say which path and why. The user can choose or change the path. Escalate when new evidence changes the risk, scope, or decisions; explain why. A small change is not necessarily low impact.
+First distinguish investigation from delivery. Investigations seek an answer; delivery changes a system or repository. Choose a path after a brief inspection using clarity, scope, impact, uncertainty, and reversibility. State the path and why; the user may override it. If new evidence changes the appropriate path, explain and adjust. A small change is not necessarily low impact.
 
-- **Quick:** clear, bounded, low-impact, reversible work. Inspect, implement, verify, and report; no formal artifact or approval by default. For a substantial investigation, gather evidence and report findings without implementing. Create an artifact when useful or requested.
-- **Standard:** a clear outcome with multiple steps or a meaningful approach choice. Research as needed, then write one combined plan and tasks in `specs/<id>-slug/work.md`. Present it and wait for explicit approval before implementation. After approval, implement the approved tasks through completion, verifying each, unless the user limited the scope.
-- **Deep:** material uncertainty, consequential impact, architectural decisions, or broad scope. Investigate, resolve important decisions with the user when needed, and propose a milestone. Use the same combined work document and approval as Standard; separate research or decision documents and earlier discussion are optional when useful. Do not force a research stop. Plan the next useful milestone, not the whole project in detail.
+- **Quick investigation:** a focused question. Gather evidence and answer with sources and uncertainty. No artifact or approval by default.
+- **Standard investigation:** broad investigation across sources or components. Gather evidence and report findings and uncertainty; write `research.md` when useful or requested. Do not require a plan, tasks, or approval to investigate. An investigation remains Quick or Standard regardless of complexity; stop after findings unless implementation is separately requested.
+- **Quick delivery:** clear, bounded, low-impact, reversible work. Inspect, implement, verify, and report; no formal artifact or workflow approval by default.
+- **Standard delivery:** a feature or enhancement with a reasonably clear outcome and approach. Research as needed, then write a concise proposal in `specs/<id>-slug/work.md` and obtain explicit approval before implementation. Work items are optional.
+- **Deep delivery:** a feature or project needing substantial design, discovery, coordination, or decisions because of uncertainty, new architecture, integrations, or impact. Investigate, discuss material decisions when needed, and propose the next useful milestone in `work.md`. Add work items when they help coordination; do not plan the whole project in detail or force a separate research stop. Obtain explicit approval before implementation.
 
-An investigation question calls for evidence and a clear answer, not a plan or implementation unless requested. For research only or plan only, stop at the requested boundary. If the request requires clarification that changes the goal or approach, ask; make routine decisions independently.
+Research-only and plan-only requests stop at the requested boundary. If the request requires clarification that changes the goal or approach, ask; make routine decisions independently.
 
 ## References
 
-Read only what applies: [research](references/research.md), [combined planning](references/work.md), [implement](references/implement.md), [verify](references/verify.md), [resume](references/resume.md), and [handoff](references/handoff.md). Use [work template](assets/work-template.md) for a new combined plan.
+Read only what applies: [research](references/research.md), [combined planning](references/work.md), [implement](references/implement.md), [verify](references/verify.md), [resume](references/resume.md), and [handoff](references/handoff.md). Use [work template](assets/work-template.md) for a delivery proposal.
 
 ## Boundaries and state
 
-- Standard and Deep require explicit approval of the combined plan and tasks before implementation. Record approval and date in `work.md` only after the user approves. Approval covers its scope, not separate permissions for remote, destructive, Git, or infrastructure actions. Honor stricter repository instructions.
+- Standard and Deep delivery require explicit approval of the proposal and any included work items before implementation. Record approval and date in `work.md` only after the user approves. Approval covers its scope, not separate permissions for remote, destructive, Git, or infrastructure actions. Honor stricter repository instructions.
 - On material change to approved goals, scope, or approach, explain it, update the work document, mark it Draft, and obtain approval again. Record routine adjustments without resetting approval. Never claim verification not run.
 - Store artifacts in the repository owning the work under `specs/<id>-slug/`. Quick work needs no file unless useful or requested. Keep secrets out of artifacts.
 - Use `loopcraft-adr` and `loopcraft-ship` only when explicitly requested or applicable under the user's instructions; honor repository Git rules.

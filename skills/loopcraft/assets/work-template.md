@@ -1,30 +1,28 @@
 # Work: <title>
 
-Status: Draft
 Path: Standard | Deep
+Status: Draft
 
-## Goal and acceptance criteria
+## Goal and success checks
 
-- A1: <observable result>
+<Desired outcome and observable checks.>
 
 ## Findings and sources
 
-- <relevant evidence and links; state unknowns>
+<Relevant evidence, sources, and unknowns.>
 
-## Approach and decisions
+## Approach, decisions, and risks
 
-<chosen approach, constraints, risks, and open decisions>
+<Proposed approach and any important constraints, risks, or open decisions.>
 
-## Tasks and verification
+## Work items (optional)
 
-| ID | Task and dependencies | Criteria | Verify | Result |
-| --- | --- | --- | --- | --- |
-| T1 | <coherent outcome> | A1 | <command or observable check> | pending |
+<Include T1, T2, etc. only when breakdown or coordination helps; note dependencies and checks.>
 
 ## Approval and changes
 
 <Record explicit approval and date; record material changes and renewed approval.>
 
-## Final verification and remaining gaps
+## Result and verification
 
-<Record evidence and what was not verified.>
+<Record outcome, checks performed, evidence, and unverified gaps.>

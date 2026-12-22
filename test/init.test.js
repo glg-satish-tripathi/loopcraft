@@ -125,7 +125,7 @@ test("adaptive work template installs for each agent", () => {
     init({ agent, target });
     const path = join(target, AGENT_DIRS[agent], "loopcraft/assets/work-template.md");
     const template = readFileSync(path, "utf8");
-    for (const section of ["Goal and acceptance criteria", "Tasks and verification", "Approval and changes"]) {
+    for (const section of ["Goal and success checks", "Work items (optional)", "Approval and changes"]) {
       assert.ok(template.includes(section), `${agent}: missing ${section}`);
     }
   }

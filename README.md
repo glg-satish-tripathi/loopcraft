@@ -4,7 +4,7 @@
 
 Loopcraft is a spec-driven delivery workflow packaged as portable Agent Skills for Claude Code, Codex, and Pi.
 
-Loopcraft adapts the delivery process to the request: Quick for bounded low-impact work, Standard for a combined plan and task review, and Deep for consequential or uncertain work. Investigations can end with an evidence-based answer. The workflow is global-first; install it once and keep useful work artifacts in the owning repository under `specs/`.
+Loopcraft adapts the delivery process to the request: Quick for focused investigations and bounded changes, Standard for broad investigations and clear delivery, and Deep for delivery needing substantial design or coordination. Investigations end with evidence-based findings. The workflow is global-first; install it once and keep useful work artifacts in the owning repository under `specs/`.
 
 ## Install
 
@@ -112,11 +112,13 @@ Create a handoff for this work.
 Write a handoff a human can read.
 ```
 
-Loopcraft selects a path based on clarity, scope, impact, uncertainty, and reversibility; you can override it. Quick work proceeds to proportionate verification. Standard and Deep use one combined plan and task approval, then continue through the approved work. Deep may need earlier discussion of consequential decisions. A research-only or plan-only request stops at that boundary. Separate authorization and repository guardrails still apply.
+Loopcraft first distinguishes investigations from delivery. Focused investigations use Quick; broader ones use Standard. Both produce findings without plan or task approval, and a research artifact is optional. Simple questions need no workflow artifacts.
+
+For delivery, Quick covers clear, bounded changes; Standard covers reasonably clear features; Deep covers work needing substantial design or coordination. Standard and Deep delivery use one `specs/<id>-slug/work.md` proposal and one approval before implementation. Task IDs are optional, useful for dependencies, multiple agents, or long-running work. A research-only or plan-only request stops at that boundary. Separate authorization and repository guardrails still apply.
 
 ## Project artifacts
 
-New Standard and Deep work uses `specs/<id>-slug/work.md` for findings, acceptance criteria, the plan, tasks, approval, and verification. Add research or handoff files when useful. Quick work does not require an artifact. Simple questions do not need workflow artifacts.
+Delivery proposals record the outcome, success checks, findings, approach, approval, and verification in `work.md`. Add work items, research, or handoff files when useful. Quick work does not require an artifact.
 
 ## Optional writing standards
 
@@ -126,7 +128,7 @@ Loopcraft does not impose one writing standard on every repository. Use `/skill:
 
 ### Stable task and criterion IDs
 
-For Standard and Deep work, acceptance criteria and tasks have stable IDs so verification and dependencies can refer to them across sessions. Tasks are coherent outcomes and can touch multiple related files. Quick work does not require a task table.
+When work items help coordination, give them stable IDs so dependencies and verification can refer to them across sessions. Each item is a coherent outcome and can touch multiple related files.
 
 ## Skill layout
 
