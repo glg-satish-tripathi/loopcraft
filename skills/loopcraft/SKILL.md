@@ -18,13 +18,12 @@ An investigation question calls for evidence and a clear answer, not a plan or i
 
 ## References
 
-Read only what applies: [research](references/research.md), [plan](references/plan.md), [tasks](references/tasks.md), [implement](references/implement.md), [verify](references/verify.md), [resume](references/resume.md), and [handoff](references/handoff.md). Use [work template](assets/work-template.md) for a new combined plan.
+Read only what applies: [research](references/research.md), [combined planning](references/work.md), [implement](references/implement.md), [verify](references/verify.md), [resume](references/resume.md), and [handoff](references/handoff.md). Use [work template](assets/work-template.md) for a new combined plan.
 
 ## Boundaries and state
 
 - Standard and Deep require explicit approval of the combined plan and tasks before implementation. Record approval and date in `work.md` only after the user approves. Approval covers its scope, not separate permissions for remote, destructive, Git, or infrastructure actions. Honor stricter repository instructions.
 - On material change to approved goals, scope, or approach, explain it, update the work document, mark it Draft, and obtain approval again. Record routine adjustments without resetting approval. Never claim verification not run.
-- Existing `plan.md` and `tasks.md` remain valid. Preserve their existing approval states; do not infer one approval from another or migrate them silently. Follow the legacy rules in the references when resuming them.
 - Store artifacts in the repository owning the work under `specs/<id>-slug/`. Quick work needs no file unless useful or requested. Keep secrets out of artifacts.
 - Use `loopcraft-adr` and `loopcraft-ship` only when explicitly requested or applicable under the user's instructions; honor repository Git rules.
 

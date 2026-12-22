@@ -116,7 +116,7 @@ Loopcraft selects a path based on clarity, scope, impact, uncertainty, and rever
 
 ## Project artifacts
 
-New Standard and Deep work uses `specs/<id>-slug/work.md` for findings, acceptance criteria, the plan, tasks, approval, and verification. Add research or handoff files when useful. Quick work does not require an artifact. Existing separate `research.md`, `plan.md`, and `tasks.md` remain supported, including their separate approval states. Simple questions do not need workflow artifacts.
+New Standard and Deep work uses `specs/<id>-slug/work.md` for findings, acceptance criteria, the plan, tasks, approval, and verification. Add research or handoff files when useful. Quick work does not require an artifact. Simple questions do not need workflow artifacts.
 
 ## Optional writing standards
 
@@ -135,7 +135,7 @@ skills/
 ├── loopcraft/
 │   ├── SKILL.md
 │   ├── references/       # phase instructions, loaded on demand
-│   └── assets/           # plan, task, research, and handoff templates
+│   └── assets/           # work, research, and handoff templates
 ├── loopcraft-adr/
 │   ├── SKILL.md
 │   └── adr-template.md

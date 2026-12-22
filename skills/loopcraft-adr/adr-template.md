@@ -2,7 +2,7 @@
 
 **Status**: Proposed | Accepted | Superseded by NNNN
 **Date**: <YYYY-MM-DD>
-**Related**: <issue, plan.md path>
+**Related**: <issue, work.md path>
 
 ## Context
 <The situation and constraints, as checkable facts.>

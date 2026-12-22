@@ -5,8 +5,8 @@
 **Work dir**: `specs/<id>-slug/`
 
 ## State
-- Phase: research | plan | tasks | implement | verify | shipped
-- Plan: Draft | Approved (<date>)   Tasks: Draft | Approved (<date>)
+- Phase: research | planning | implement | verify | shipped
+- Combined plan and tasks: Draft | Approved (<date>)
 - Git: branch `<name>`, HEAD `<sha>`, uncommitted changes: <none | list>
 
 ## Progress

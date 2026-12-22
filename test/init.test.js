@@ -13,7 +13,7 @@ test("claude installs under .claude/skills", () => {
   const target = tmp();
   init({ agent: "claude", target });
   assert.ok(existsSync(join(target, ".claude/skills/loopcraft/SKILL.md")));
-  assert.ok(existsSync(join(target, ".claude/skills/loopcraft/assets/plan-template.md")));
+  assert.ok(existsSync(join(target, ".claude/skills/loopcraft/assets/work-template.md")));
 });
 
 test("codex and pi install under .agents/skills", () => {
