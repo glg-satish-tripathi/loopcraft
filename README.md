@@ -118,7 +118,7 @@ For delivery, Quick covers clear, bounded changes; Standard covers reasonably cl
 
 ## Project artifacts
 
-Delivery proposals record the outcome, success checks, findings, approach, approval, and verification in `work.md`. Add work items, research, or handoff files when useful. Quick work does not require an artifact.
+Delivery proposals record the outcome, success checks, findings, approach, approval, and verification in `work.md`. Add work items or research when useful. Write a handoff file only on request. Quick work does not require an artifact.
 
 ## Optional writing standards
 

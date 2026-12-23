@@ -1,6 +1,6 @@
 ---
 name: loopcraft
-description: "Investigate substantive questions and deliver repository changes with an adaptive workflow. Use for investigations, project planning, implementation, verification, resume, and handoff; answer simple questions directly."
+description: "Investigate substantive questions and deliver repository changes with an adaptive workflow. Use for investigations, project planning, implementation, verification, and resume; answer simple questions directly."
 license: MIT
 ---
 
@@ -20,7 +20,7 @@ Research-only and plan-only requests stop at the requested boundary. If the requ
 
 ## References
 
-Read only what applies: [research](references/research.md), [combined planning](references/work.md), [implement](references/implement.md), [verify](references/verify.md), [resume](references/resume.md), and [handoff](references/handoff.md). Use [work template](assets/work-template.md) for a delivery proposal.
+Read only what applies: [research](references/research.md), [combined planning](references/work.md), [implement](references/implement.md), [verify](references/verify.md), [resume](references/resume.md), and [handoff on request](references/handoff.md). Use [work template](assets/work-template.md) for a delivery proposal.
 
 ## Boundaries and state
 
