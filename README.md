@@ -4,13 +4,7 @@
 
 Loopcraft is a spec-driven delivery workflow packaged as portable Agent Skills for Claude Code, Codex, and Pi.
 
-It turns a repository change into a reviewable loop:
-
-```text
-research → plan approval → task approval → implement → verify → handoff/ship
-```
-
-The workflow is global-first. Install it once for your agent, then keep the work artifacts in each repository under `specs/`.
+Loopcraft adapts the delivery process to the request: Quick for focused investigations and bounded changes, Standard for broad investigations and clear delivery, and Deep for delivery needing substantial design or coordination. Investigations end with evidence-based findings. The workflow is global-first; install it once and keep useful work artifacts in the owning repository under `specs/`.
 
 ## Install
 
@@ -118,27 +112,13 @@ Create a handoff for this work.
 Write a handoff a human can read.
 ```
 
-The workflow stops at explicit gates:
+Loopcraft first distinguishes investigations from delivery. Focused investigations use Quick; broader ones use Standard. Both produce findings without plan or task approval, and a research artifact is optional. Simple questions need no workflow artifacts.
 
-1. Research is written and reviewed.
-2. The plan is written and approved.
-3. Tasks are written and approved.
-4. Each task is implemented and verified before the next one.
-5. Shipping actions happen only when explicitly requested.
+For delivery, Quick covers clear, bounded changes; Standard covers reasonably clear features; Deep covers work needing substantial design or coordination. Standard and Deep delivery use one `specs/<id>-slug/work.md` proposal and one approval before implementation. Task IDs are optional, useful for dependencies, multiple agents, or long-running work. A research-only or plan-only request stops at that boundary. Separate authorization and repository guardrails still apply.
 
 ## Project artifacts
 
-Work state lives in the repository, not in the global skill installation:
-
-```text
-specs/<id>-slug/
-├── research.md   # evidence and sources
-├── plan.md       # goal, criteria, approach, risks, status
-├── tasks.md      # ordered tasks and verification records
-└── handoff.md    # optional continuation state
-```
-
-Project-specific conventions belong in the repository's `AGENTS.md`, `CLAUDE.md`, or equivalent. Loopcraft supplies the workflow; the repository supplies its commands, architecture, and constraints.
+Delivery proposals record the outcome, success checks, findings, approach, approval, and verification in `work.md`. Add work items, research, or handoff files when useful. Quick work does not require an artifact.
 
 ## Optional writing standards
 
@@ -146,13 +126,9 @@ Loopcraft does not impose one writing standard on every repository. Use `/skill:
 
 ## Design decisions
 
-### Tasks and criteria carry IDs (T1, A1) and live in tables
+### Stable task and criterion IDs
 
-Every task and acceptance criterion gets a stable ID, and each is a table row with fixed fields (Serves, Files, Verify, Verified), not a bullet in prose.
-
-This is not faster to write — it is faster to refer to. A bullet has no name, so pointing at it means quoting text that breaks when edited. An ID survives rewording, reordering, and insertion, which the artifacts need because they are amended constantly and re-read by fresh agent sessions in implement, verify, resume, and ship. IDs make coverage mechanical (every A-id must appear in at least one task), keep references true when tasks are inserted (new task becomes T9 between T8 and T10, nothing renumbers), and turn verification into a per-row record instead of a sentence. Fixed fields also make gaps visible: an empty Verify cell cannot hide the way a missing bullet sub-item can.
-
-The trade-off is ceremony on small changes; the format pays off exactly when state must survive across sessions, agents, and amendments — which is what this workflow is for. Larger decisions are recorded as ADRs under `docs/adr/`.
+When work items help coordination, give them stable IDs so dependencies and verification can refer to them across sessions. Each item is a coherent outcome and can touch multiple related files.
 
 ## Skill layout
 
@@ -161,7 +137,7 @@ skills/
 ├── loopcraft/
 │   ├── SKILL.md
 │   ├── references/       # phase instructions, loaded on demand
-│   └── assets/           # plan, task, research, and handoff templates
+│   └── assets/           # work, research, and handoff templates
 ├── loopcraft-adr/
 │   ├── SKILL.md
 │   └── adr-template.md

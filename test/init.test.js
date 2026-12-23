@@ -13,7 +13,7 @@ test("claude installs under .claude/skills", () => {
   const target = tmp();
   init({ agent: "claude", target });
   assert.ok(existsSync(join(target, ".claude/skills/loopcraft/SKILL.md")));
-  assert.ok(existsSync(join(target, ".claude/skills/loopcraft/assets/plan-template.md")));
+  assert.ok(existsSync(join(target, ".claude/skills/loopcraft/assets/work-template.md")));
 });
 
 test("codex and pi install under .agents/skills", () => {
@@ -114,6 +114,19 @@ test("every global skill installs for every agent", () => {
     init({ agent, target });
     for (const skill of SKILLS) {
       assert.ok(existsSync(join(target, AGENT_DIRS[agent], skill, "SKILL.md")), `${agent}/${skill}`);
+    }
+  }
+});
+
+// The combined work template must reach each supported agent installation.
+test("adaptive work template installs for each agent", () => {
+  for (const agent of Object.keys(AGENT_DIRS)) {
+    const target = tmp();
+    init({ agent, target });
+    const path = join(target, AGENT_DIRS[agent], "loopcraft/assets/work-template.md");
+    const template = readFileSync(path, "utf8");
+    for (const section of ["Goal and success checks", "Work items (optional)", "Approval and changes"]) {
+      assert.ok(template.includes(section), `${agent}: missing ${section}`);
     }
   }
 });

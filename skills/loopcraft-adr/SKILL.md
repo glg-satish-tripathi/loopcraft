@@ -11,7 +11,7 @@ Record one decision so its reason survives after the code changes. Optional: wri
 ## Steps
 
 1. Identify the single decision to record. If the user names several, ask which one first; one ADR per decision.
-2. Read `specs/<id>-slug/plan.md` and `research.md` if they exist, and any existing records in `docs/adr/` to match their style and find the next number.
+2. Read `specs/<id>-slug/work.md` and `research.md` if they exist, and any existing records in `docs/adr/` to match their style and find the next number.
 3. Write `docs/adr/NNNN-short-title.md` from [adr-template.md](adr-template.md): `NNNN` is the next 4-digit number after the highest existing record, starting at `0001`.
 4. State the context in facts the reader can check, list the options actually considered with their trade-offs, name the decision, and list the consequences, including the costs and what becomes harder.
 5. Set Status to `Proposed` unless the user says it is accepted.

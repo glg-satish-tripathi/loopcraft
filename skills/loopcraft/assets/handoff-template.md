@@ -5,14 +5,14 @@
 **Work dir**: `specs/<id>-slug/`
 
 ## State
-- Phase: research | plan | tasks | implement | verify | shipped
-- Plan: Draft | Approved (<date>)   Tasks: Draft | Approved (<date>)
+- Phase: research | planning | implement | verify | shipped
+- Proposal: Draft | Approved (<date>)
 - Git: branch `<name>`, HEAD `<sha>`, uncommitted changes: <none | list>
 
 ## Progress
-- Verified: T1, T2
-- In progress: T3 (<what is done, what is left>)
-- Next: T4, T5
+- Completed and verified: <outcomes or work item IDs>
+- In progress: <outcome and remaining work>
+- Next: <next action>
 
 ## Decisions (with why)
 - <decision>: <reason>
